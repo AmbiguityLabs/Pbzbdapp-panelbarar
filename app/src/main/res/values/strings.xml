@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Panel Bazaar</string>
+    <string name="brand_full_name">Panel Bazaar BD</string>
+    <string name="hero_eyebrow">Instant Digital Delivery</string>
+    <string name="hero_support_notice">কোন প্রকার সমস্যা হলে ডাইরেক্টলি 01832538739 এই নাম্বারে সরাসরি যোগাযোগ করুন কল অথবা WhatsApp</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_funds">Add Funds</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_keys">My Keys</string>
+    <string name="nav_account">Account</string>
+    <string name="nav_bundles">Bundles</string>
+    <string name="nav_stock_request">Stock Request</string>
+    <string name="nav_admin">Admin Panel</string>
+</resources>

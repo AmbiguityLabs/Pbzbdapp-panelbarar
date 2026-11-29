@@ -1,0 +1,6 @@
+{
+  "name": "Panel Bazaar",
+  "description": "Digital panels, streaming subscriptions & license keys store with instant delivery, bundles, wallet top-up, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
