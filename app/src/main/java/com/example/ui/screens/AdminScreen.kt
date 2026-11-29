@@ -96,6 +96,9 @@ fun AdminScreen(
     LaunchedEffect(Unit) { onRefreshAdmin() }
 
     var activeTab by remember { mutableStateOf(AdminTab.OVERVIEW) }
+    var productSearch by remember { mutableStateOf("") }
+    var stockSearch by remember { mutableStateOf("") }
+    var stockFilter by remember { mutableStateOf("available") } // "all", "available", "sold"
 
     // Dialog states
     var showProdDialog by remember { mutableStateOf(false) }
@@ -135,17 +138,17 @@ fun AdminScreen(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Box(
                     modifier = Modifier
-                        .size(42.dp)
+                        .size(40.dp)
                         .clip(RoundedCornerShape(12.dp))
                         .background(c.accentSoft)
-                        .border(1.dp, c.accentGlow, RoundedCornerShape(12.dp)),
+                        .border(1.dp, c.line, RoundedCornerShape(12.dp)),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Outlined.AdminPanelSettings, contentDescription = null, tint = c.accent, modifier = Modifier.size(21.dp))
+                    Icon(Icons.Outlined.AdminPanelSettings, contentDescription = null, tint = c.accent, modifier = Modifier.size(20.dp))
                 }
                 Column {
-                    Text(strings.adminPanel, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, color = c.text)
-                    Text(siteSettings.siteName, fontSize = 11.sp, color = c.textMute)
+                    Text(strings.adminPanel, fontWeight = FontWeight.SemiBold, fontSize = 18.sp, color = c.text)
+                    Text(siteSettings.siteName, fontSize = 12.sp, color = c.textMute)
                 }
             }
             OutlinedButton(
@@ -160,37 +163,46 @@ fun AdminScreen(
             }
         }
 
-        // 9-Tab Horizontal Scroll Bar
-        Row(
+        // Zero-Scroll 3x3 Navigation Grid
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(14.dp))
-                .background(c.glass)
+                .background(c.bg1)
                 .border(1.dp, c.line, RoundedCornerShape(14.dp))
-                .horizontalScroll(rememberScrollState())
-                .padding(5.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                .padding(6.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            AdminTab.entries.forEach { tab ->
-                val selected = activeTab == tab
+            AdminTab.entries.chunked(3).forEach { rowTabs ->
                 Row(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(if (selected) c.accentSoft else Color.Transparent)
-                        .border(1.dp, if (selected) c.accentGlow else Color.Transparent, RoundedCornerShape(10.dp))
-                        .clickable { activeTab = tab }
-                        .padding(horizontal = 12.dp, vertical = 8.dp)
-                        .testTag("admin_tab_${tab.name.lowercase()}"),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Icon(tab.icon, contentDescription = tab.label, tint = if (selected) c.accent else c.textMute, modifier = Modifier.size(15.dp))
-                    Text(
-                        text = tab.label,
-                        fontSize = 12.sp,
-                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                        color = if (selected) c.accent else c.textDim
-                    )
+                    rowTabs.forEach { tab ->
+                        val selected = activeTab == tab
+                        Row(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(if (selected) c.accentSoft else Color.Transparent)
+                                .border(1.dp, if (selected) c.accent.copy(alpha = 0.35f) else Color.Transparent, RoundedCornerShape(10.dp))
+                                .clickable { activeTab = tab }
+                                .padding(horizontal = 8.dp, vertical = 8.dp)
+                                .testTag("admin_tab_${tab.name.lowercase()}"),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            Icon(tab.icon, contentDescription = tab.label, tint = if (selected) c.accent else c.textMute, modifier = Modifier.size(14.dp))
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = tab.label,
+                                fontSize = 11.sp,
+                                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                                color = if (selected) c.accent else c.textDim,
+                                maxLines = 1
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -199,14 +211,44 @@ fun AdminScreen(
         when (activeTab) {
             AdminTab.OVERVIEW -> {
                 val stats = listOf(
-                    Triple("REVENUE", formatTaka(revenue), c.accent),
-                    Triple("PRODUCTS", "$activeProductCount", c.info),
-                    Triple("AVAILABLE", "$availableStockCount", c.accent),
-                    Triple("SOLD", "$soldStockCount", c.danger),
-                    Triple("ORDERS", "${orders.size}", c.warning),
-                    Triple("REQUESTS", "$pendingReqCount", c.warning)
+                    Triple("Revenue", formatTaka(revenue), c.accent),
+                    Triple("Products", "$activeProductCount", c.info),
+                    Triple("Available", "$availableStockCount", c.accent),
+                    Triple("Sold", "$soldStockCount", c.danger),
+                    Triple("Orders", "${orders.size}", c.warning),
+                    Triple("Requests", "$pendingReqCount", c.warning)
                 )
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    // Quick Actions
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        OutlinedButton(
+                            onClick = { editingProd = null; showProdDialog = true },
+                            modifier = Modifier.weight(1f).height(38.dp),
+                            shape = RoundedCornerShape(10.dp),
+                            contentPadding = PaddingValues(horizontal = 8.dp)
+                        ) {
+                            Text("+ Product", fontSize = 11.sp, color = c.text, maxLines = 1)
+                        }
+                        OutlinedButton(
+                            onClick = { showCatDialog = true },
+                            modifier = Modifier.weight(1f).height(38.dp),
+                            shape = RoundedCornerShape(10.dp),
+                            contentPadding = PaddingValues(horizontal = 8.dp)
+                        ) {
+                            Text("+ Category", fontSize = 11.sp, color = c.text, maxLines = 1)
+                        }
+                        OutlinedButton(
+                            onClick = { showStockDialog = true },
+                            modifier = Modifier.weight(1f).height(38.dp),
+                            shape = RoundedCornerShape(10.dp),
+                            contentPadding = PaddingValues(horizontal = 8.dp)
+                        ) {
+                            Text("+ Stock", fontSize = 11.sp, color = c.accent, maxLines = 1)
+                        }
+                    }
                     stats.chunked(2).forEach { pair ->
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             pair.forEach { (label, value, color) ->

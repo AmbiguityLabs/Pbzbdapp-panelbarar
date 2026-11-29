@@ -95,7 +95,7 @@ fun StockRequestScreen(
                     value = productName,
                     onValueChange = { productName = it },
                     label = { Text(strings.productName) },
-                    placeholder = { Text("e.g. HG CHEATS - 7 Days") },
+                    placeholder = { Text(strings.placeholderProductName) },
                     singleLine = true,
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth().testTag("stock_request_product_input")
@@ -105,7 +105,7 @@ fun StockRequestScreen(
                     value = note,
                     onValueChange = { note = it },
                     label = { Text(strings.additionalNotes) },
-                    placeholder = { Text("Quantity or special instructions...") },
+                    placeholder = { Text(strings.placeholderNotes) },
                     minLines = 3,
                     maxLines = 5,
                     shape = RoundedCornerShape(12.dp),

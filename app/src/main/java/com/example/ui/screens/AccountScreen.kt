@@ -357,7 +357,7 @@ fun AccountScreen(
                             OutlinedTextField(
                                 value = newName,
                                 onValueChange = { newName = it },
-                                placeholder = { Text("Your display name") },
+                                placeholder = { Text(strings.placeholderDisplayName) },
                                 singleLine = true,
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.weight(1f)
@@ -391,7 +391,7 @@ fun AccountScreen(
                             OutlinedTextField(
                                 value = newPassword,
                                 onValueChange = { newPassword = it },
-                                placeholder = { Text("Min 6 characters") },
+                                placeholder = { Text(strings.placeholderMinPassword) },
                                 singleLine = true,
                                 visualTransformation = PasswordVisualTransformation(),
                                 shape = RoundedCornerShape(12.dp),

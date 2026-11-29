@@ -96,7 +96,13 @@ data class AppStrings(
     val emailLabel: String,
     val passwordLabel: String,
     val signInBtn: String,
-    val completeRegBtn: String
+    val completeRegBtn: String,
+    val placeholderDisplayName: String,
+    val placeholderMinPassword: String,
+    val placeholderAmount: String,
+    val placeholderEmail: String,
+    val placeholderProductName: String,
+    val placeholderNotes: String
 )
 
 val StringsBn = AppStrings(
@@ -193,7 +199,13 @@ val StringsBn = AppStrings(
     emailLabel = "ইমেইল ঠিকানা",
     passwordLabel = "পাসওয়ার্ড",
     signInBtn = "লগ ইন করুন",
-    completeRegBtn = "নিবন্ধন সম্পন্ন করুন"
+    completeRegBtn = "নিবন্ধন সম্পন্ন করুন",
+    placeholderDisplayName = "আপনার নাম",
+    placeholderMinPassword = "কমপক্ষে ৬ অক্ষর",
+    placeholderAmount = "পরিমাণ লিখুন (সর্বনিম্ন ৳১০)",
+    placeholderEmail = "you@example.com",
+    placeholderProductName = "যেমন: HG CHEATS - ৭ দিন",
+    placeholderNotes = "পরিমাণ বা বিশেষ নির্দেশনা..."
 )
 
 val StringsEn = AppStrings(
@@ -290,5 +302,11 @@ val StringsEn = AppStrings(
     emailLabel = "Email address",
     passwordLabel = "Password",
     signInBtn = "Sign In",
-    completeRegBtn = "Complete Registration"
+    completeRegBtn = "Complete Registration",
+    placeholderDisplayName = "Your display name",
+    placeholderMinPassword = "Min 6 characters",
+    placeholderAmount = "Enter amount (min ৳10)",
+    placeholderEmail = "you@example.com",
+    placeholderProductName = "e.g. HG CHEATS - 7 Days",
+    placeholderNotes = "Quantity or special instructions..."
 )

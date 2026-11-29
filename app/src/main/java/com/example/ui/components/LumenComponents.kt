@@ -209,32 +209,7 @@ fun ProductCoverImage(
 @Composable
 fun LumenAmbientBackground(modifier: Modifier = Modifier) {
     val c = LocalLumenColors.current
-    Canvas(modifier = modifier.fillMaxSize().background(c.bg)) {
-        drawCircle(
-            brush = Brush.radialGradient(
-                colors = listOf(
-                    c.accent.copy(alpha = if (c.isDark) 0.14f else 0.08f),
-                    Color.Transparent
-                ),
-                center = Offset(size.width * 0.14f, size.height * 0.10f),
-                radius = size.maxDimension * 0.58f
-            ),
-            radius = size.maxDimension * 0.58f,
-            center = Offset(size.width * 0.14f, size.height * 0.10f)
-        )
-        drawCircle(
-            brush = Brush.radialGradient(
-                colors = listOf(
-                    c.info.copy(alpha = if (c.isDark) 0.10f else 0.05f),
-                    Color.Transparent
-                ),
-                center = Offset(size.width * 0.90f, size.height * 0.72f),
-                radius = size.maxDimension * 0.52f
-            ),
-            radius = size.maxDimension * 0.52f,
-            center = Offset(size.width * 0.90f, size.height * 0.72f)
-        )
-    }
+    Box(modifier = modifier.fillMaxSize().background(c.bg))
 }
 
 @Composable

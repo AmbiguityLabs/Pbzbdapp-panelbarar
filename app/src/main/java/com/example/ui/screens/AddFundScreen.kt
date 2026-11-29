@@ -348,7 +348,7 @@ fun AddFundScreen(
                         leadingIcon = {
                             Text("৳", fontFamily = JetBrainsMonoFamily, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = c.accent)
                         },
-                        placeholder = { Text("Enter amount (min ৳10)") },
+                        placeholder = { Text(strings.placeholderAmount) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         shape = RoundedCornerShape(13.dp),
